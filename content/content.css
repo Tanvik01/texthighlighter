@@ -1,0 +1,49 @@
+#highlight-extension-save-btn {
+  position: absolute;
+  z-index: 2147483647;
+  padding: 6px 12px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Inter', 'Roboto', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  pointer-events: auto;
+}
+
+#highlight-extension-save-btn:hover {
+  background-color: #1557b0;
+  transform: translateY(-1px);
+}
+
+#highlight-extension-save-btn:active {
+  transform: translateY(1px);
+}
+
+#highlight-extension-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #323232;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'Inter', 'Roboto', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#highlight-extension-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
