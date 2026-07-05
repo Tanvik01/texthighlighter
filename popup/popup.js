@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Highlight action SVGs
   const summarizeIcon = `<svg viewBox="0 0 20 20" fill="currentColor" style="width:13px;height:13px;margin-right:4px;"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 18.6 8.379a1 1 0 01.03 1.917l-4.482 1.182-1.18 4.455a1 1 0 01-1.917-.03l-1.182-4.482-4.455-1.18a1 1 0 01.03-1.917l4.482-1.182 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd" /></svg>`;
+  const deleteIcon = `<svg viewBox="0 0 20 20" fill="currentColor" style="width:13px;height:13px;margin-right:4px;"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>`;
   const linkIcon = `<svg viewBox="0 0 20 20" fill="currentColor" style="width:11px;height:11px;flex-shrink:0;margin-right:3px;"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>`;
 
   async function summarizeHighlight(text, btnElement, summaryElement) {
@@ -187,7 +188,31 @@ document.addEventListener('DOMContentLoaded', () => {
         summarizeHighlight(item.text, summarizeBtn, summaryDiv);
       });
 
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.innerHTML = `${deleteIcon}<span>Delete</span>`;
+
+      deleteBtn.addEventListener('click', () => {
+        // Trigger deletion animation before removing
+        li.classList.add('deleting');
+
+        const transitionEndHandler = (e) => {
+          if (e.propertyName === 'max-height' || e.propertyName === 'opacity') {
+            li.removeEventListener('transitionend', transitionEndHandler);
+            deleteHighlight(item.id);
+          }
+        };
+
+        li.addEventListener('transitionend', transitionEndHandler);
+
+        // Safety timeout fallback
+        setTimeout(() => {
+          deleteHighlight(item.id);
+        }, 320);
+      });
+
       actionsDiv.appendChild(summarizeBtn);
+      actionsDiv.appendChild(deleteBtn);
 
       li.appendChild(textDiv);
       li.appendChild(metaDiv);

@@ -403,6 +403,16 @@ body {
   }
 }
 
+.delete-btn {
+  color: var(--color-danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-color: var(--color-danger);
+  color: #fca5a5;
+}
 
 /* Summary Text Slide Down */
 .summary-text {
