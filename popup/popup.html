@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Text Highlighter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app-card">
+    <header class="header">
+      <div class="logo-wrapper">
+        <svg class="header-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#logo-grad)" d="M15.24 3.59c-.39-.39-1.02-.39-1.41 0L3.39 14.03c-.19.19-.29.44-.29.71v3.54c0 .55.45 1 1 1h3.54c.27 0 .52-.11.71-.29L18.8 8.54c.39-.39.39-1.02 0-1.41l-3.56-3.54zM6.67 17.28H5v-1.67l7.88-7.88 1.67 1.67-7.88 7.88zm12.38-9.74l-.88.88-1.67-1.67.88-.88c.1-.1.25-.1.35 0l.44.44c.1.1.1.26 0 .36l-.1.1zM3 21h18v2H3v-2z"/>
+        </svg>
+        <h1>My Highlights</h1>
+      </div>
+      <div class="header-badge" id="highlights-count">0</div>
+    </header>
+
+    <div class="api-settings">
+      <div class="api-input-container">
+        <svg class="api-key-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 1118 8zm-6-4a1 1 0 100 2 2 2 0 012 2 1 1 0 102 0 4 4 0 00-4-4z" clip-rule="evenodd" />
+        </svg>
+        <input type="password" id="api-key-input" placeholder="Gemini API Key">
+        <button id="toggle-key-visibility" class="icon-only-btn" title="Toggle Visibility">
+          <svg class="eye-icon" viewBox="0 0 20 20" fill="currentColor" id="eye-icon-svg">
+            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+      <button id="save-key-btn">Save Key</button>
+    </div>
+
+    <div class="container" id="highlights-container">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon-wrapper">
+          <svg viewBox="0 0 24 24" class="empty-svg" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm-4 8H7v-2h6v2z" opacity=".3"/>
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+          </svg>
+        </div>
+        <p class="empty-title">No highlights yet</p>
+        <p class="empty-desc">Select text on any webpage and click "Save Highlight" to save it.</p>
+      </div>
+      <ul id="highlights-list"></ul>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
